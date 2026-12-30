@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { QueryProvider } from "@/providers/query-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FarmX – Quản lý Vùng trồng Liên kết",
-  description: "Hệ thống quản lý vùng trồng, hợp tác xã, nông hộ và chuỗi thu mua nông sản FarmX",
+  title: "GrowerLink (FarmX) – Quản lý Vùng trồng & Chuỗi liên kết",
+  description:
+    "Hệ thống quản lý nông hộ, thửa đất GIS/PostGIS, hợp tác xã, hợp đồng bao tiêu và chuỗi bàn giao vật tư QR",
 };
 
 export default function RootLayout({
@@ -13,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <QueryProvider>{children}</QueryProvider>
+      </body>
     </html>
   );
 }
